@@ -1,0 +1,39 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mz-uca-app-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprise-container
+  template:
+    metadata:
+      labels:
+        app: enterprise-container
+    spec:
+      containers:
+        - name: web
+          image: mz-uca-secure-app:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSeconds: 20
+
