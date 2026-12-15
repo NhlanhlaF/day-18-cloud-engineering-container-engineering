@@ -1,6 +1,9 @@
-#Container Engineering Clinic 
+# Container Engineering Clinic 
 Modern software engineering requires more than developing an application and confirming that it runs successfully on a developer’s computer. Applications must be packaged consistently, deployed reliably, secured against unnecessary risks and maintained throughout their operational lifecycle.
-#Explore Docker Environment
+# Mission
+- To operate containerised applications in more demanding
+environments.
+# Explore Docker environment
 - docker version
 ![docker version](./screenshots/01-docker-version.png)
 - docker system df
@@ -9,7 +12,13 @@ Modern software engineering requires more than developing an application and con
 ![containers](./screenshots/03-docker-ps-a.png)
 - docker images
 ![docker images](./screenshots/04-docker-images.png)
-#Build the image 
+# Required tools
+• A working Vite application
+• A valid package.json
+• A pnpm-lock.yaml file
+• Docker installed and running
+• A successful production build
+# Build the image 
 - docker build -t mz-uca-secure-app:v1 .
 - docker build --network=host -t mz-uca-secure-app:v1 . 
 ![docker build image](./screenshots/05-Build-Image-Error.png)
@@ -81,13 +90,13 @@ mz-uca-secure-app:v1
 ![Access the application](./screenshots/20-curl-http-localhost-8080.png)
 # Application Deployment Strategies
 # Rollback and Operational Control
-# Inspect rollout history:
+# Inspect rollout history
 - kubectl rollout history deployment/mz-uca-app-deployment
 ![Inspect rollout](./screenshots/21-kubectl-rollout-history.png)
-# Check the current rollout:
+# Check the current rollout
 - kubectl rollout status deployment/mz-uca-app-deployment
-![Check current rollout](./screenshot/22-kubectl-rollout-status.png)
-#Reversing the Deployment 
+![Verify the current rollout](./screenshots/22-kubectl-rollout-status.png)
+# Reversing the Deployment 
 - kubectl rollout undo deployment/mz-uca-app-deployment
 ![Reverse the deployment](./screenshots/23-kubectl-rollout-undo.png)
 # Verify the result
